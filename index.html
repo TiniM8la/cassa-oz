@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cassa Oz</title>
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#161616;--ink:#fff;--muted:#ccc;--accent:#ffda00;--line:#3b3b3b}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}a{color:var(--accent)}:focus-visible{outline:3px solid #ffda00;outline-offset:4px}
+main{width:min(70rem,calc(100% - 2rem));margin:auto;padding:2rem 0 4rem}
+header{background:var(--accent);color:#000;padding:clamp(1.5rem,6vw,4rem);border-radius:1.5rem;background-image:radial-gradient(circle at 85% 15%,#fff080,transparent 45%)}
+h1,h2,h3,p{margin:0 0 .6rem}h1{font-size:clamp(3rem,10vw,7rem);line-height:1;letter-spacing:-.08em}h2{font-size:1.65rem;line-height:1.2}h3{font-size:1.1rem}header p{max-width:45ch;margin-bottom:0}
+nav{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.4rem 0}nav a,button{border:1px solid var(--line);border-radius:2rem;padding:.45rem .9rem;text-decoration:none;background:#383838;color:var(--ink);font:inherit}nav a:hover,button:hover{background:var(--accent);color:#000}button{cursor:pointer}
+.modules,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1rem}.cards{gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+section{padding:clamp(1rem,3vw,1.6rem);background:var(--panel);border:1px solid var(--line);border-radius:1.1rem;scroll-margin-top:1rem}.wide{grid-column:1/-1}article{border:1px solid var(--line);border-radius:.8rem;padding:.9rem;margin:0;min-width:0}
+ul,ol{padding-left:1.4rem;margin:.5rem 0 1rem}li+li{margin-top:.35rem}details{margin-top:.75rem;border-top:1px solid var(--line);padding-top:.65rem}summary{cursor:pointer;color:var(--accent);font-weight:650}details p{margin:.6rem 0 0;color:var(--muted)}
+label{display:flex;gap:.6rem;align-items:baseline;padding:.25rem 0;cursor:pointer}input,progress{accent-color:var(--accent)}progress{width:min(100%,20rem);display:block;margin:.25rem 0 .8rem}footer{margin-top:1.5rem}
+
+.modules{grid-template-columns:minmax(0,1fr)}
+section h2{color:var(--accent)}
+section h3{margin-top:1.35rem}
+section p,section li{max-width:90ch}
+.table{overflow:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:.65rem .6rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th[scope="row"]{width:29%}
+thead{background:var(--bg)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.8rem;margin-top:.85rem}
+figure{margin:0;padding:.6rem;background:var(--bg);border:1px solid var(--line);border-radius:.7rem;align-self:start}
+figure a{display:block}
+figure img{display:block;width:100%;height:auto;border-radius:.3rem}
+figcaption{padding-top:.4rem;color:var(--muted)}
+
+.opening-steps > li{padding:.6rem 0}
+.opening-steps li::marker,.arrow{color:var(--accent);font-weight:750}
+.opening-tabs{margin:.5rem 0 0;list-style:disc}
+.opening-key{color:var(--accent);font-weight:650}
+.image-link{color:inherit;text-decoration:underline;text-decoration-color:#8c8c8c;text-decoration-thickness:1px;text-underline-offset:.2em}
+.image-link:hover,.image-link:focus-visible{color:var(--accent);text-decoration-color:currentColor}
+.image-preview{width:min(70rem,94vw);max-height:92vh;padding:1rem;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:1rem}
+.image-preview::backdrop{background:#000c}
+.image-preview form{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.75rem}
+.image-preview h2{margin:0}
+.image-preview img{display:block;max-width:100%;max-height:75vh;margin:auto;object-fit:contain}
+.booking-note{margin:1rem 0;padding:.85rem 1rem;border:1px solid #ff984a;border-left-width:4px;border-radius:.65rem;background:#3a2317;color:#fff4ea}
+.booking-note h3{margin:0 0 .35rem;color:#ffb77d}
+.booking-note p{margin:0}
+.booking-actions{margin-top:1rem}
+.section-button{display:inline-block;margin-top:.6rem;padding:.45rem .9rem;border:1px solid var(--line);border-radius:2rem;background:#383838;color:var(--ink);text-decoration:none}
+.section-button:hover{background:var(--accent);color:var(--bg)}
+.esselunga-action{vertical-align:middle;text-align:center;border-left:1px solid var(--line);width:22%}
+.esselunga-action .section-button{margin-top:0}
+#altri-metodi-pagamento > h3,#club-cinemacard{width:fit-content;max-width:100%;padding-bottom:.35rem;border-bottom:2px solid var(--accent)}
+.card-photo{display:block;position:relative;overflow:hidden;width:100%;max-width:16rem;margin:.5rem 0 .75rem;border-radius:.5rem}
+.card-photo img{position:absolute;width:var(--photo-width);max-width:none;height:auto;left:var(--photo-x);top:var(--photo-y)}
+#cinecardbrescia .card-photo,#ozcard .card-photo{max-width:18rem}
+.cinecard-version{margin:.5rem 0 .75rem;padding:0;border:0;background:none}
+.cinecard-version .card-photo{margin-bottom:0}
+.club-block{margin-top:1rem}
+.closing-steps{padding-left:1.2rem}
+.closing-steps > li{margin-top:.3rem}
+.closing-steps > li::marker{color:var(--accent);font-weight:750}
+.closing-steps .opening-tabs{margin-bottom:.35rem}
+</style>
+<main>
+<header id="inizio"><h1>Cassa Oz</h1></header>
+<nav aria-label="Indice della guida"><a href="#apertura">Apertura</a><a href="#biglietti">Biglietteria</a><a href="#mappa-posti">Mappa posti</a><a href="#prenotazioni">Prenotazioni</a><a href="#prevendita">Prevendita</a><a href="#tariffe">Tariffe</a><a href="#altri-metodi-pagamento">Altri metodi di pagamento</a><a href="#funzioni">Funzioni</a><a href="#tessere">Vendita tessere</a><a href="#moneta">Moneta</a><a href="#chiusura">Chiusura</a><a href="#orari">Riepilogo ore</a></nav>
+<div class="modules">
+<section id="apertura"><h2>Apertura</h2>
+<ol class="opening-steps">
+  <li>Controlla che il fondo sia di <span class="opening-key">240 €</span>, segna eventuali discrepanze sul <a class="image-link" href="immagini/boxoffice.jpg">Box Office</a> e compilane la prima parte.</li>
+  <li>Accedi al <a class="image-link" href="immagini/biglietteria.jpg">programma di cassa</a> con le tue credenziali e fai una stampa di prova.</li>
+  <li>Apri Internet e apri le seguenti schede
+    <ul class="opening-tabs">
+      <li><a class="image-link" href="immagini/gestionecasse.jpg">Gestione casse</a> <span class="arrow" aria-hidden="true">→</span> Clicca sul pulsante per aggiornare lo stato visibile davanti alla cassa. Indica se è aperta o chiusa.</li>
+      <li><a class="image-link" href="immagini/tspoint.jpg">TsPoint</a> <span class="arrow" aria-hidden="true">→</span> Portale per verificare i buoni Esselunga</li>
+      <li>Webtic <span class="arrow" aria-hidden="true">→</span> <a class="image-link" href="immagini/webticfidelity1.jpg">Fidelity</a> per le informazioni sulle CineCard · <a class="image-link" href="immagini/webticpurchases.jpg">Purchases</a> per le informazioni su prenotazioni e acquisti online.</li>
+      <li>Sito Il Regno del Cinema <span class="arrow" aria-hidden="true">→</span> Per verificare informazioni su spettacoli, rassegne</li>
+    </ul>
+  </li>
+  <li>Accedi al <a class="image-link" href="immagini/fiscale.jpg">fiscale</a> con le tue credenziali.</li>
+</ol>
+</section>
+<section id="biglietti"><h2>Biglietteria</h2>
+<div class="cards">
+  <article>
+    <h3><a class="image-link" href="immagini/biglietteria.jpg">Operatività di cassa</a></h3>
+    <p>In questo riquadro si usano tre pulsanti</p>
+    <ul class="opening-tabs">
+      <li><a href="#mappa-posti">Mappa posti</a></li>
+      <li><a href="#ritiro-prenotazione">Ritiro prenotazione</a></li>
+      <li><a href="#vendita-tessere">Vendita tessere</a></li>
+    </ul>
+  </article>
+  <article>
+    <h3>Spettacoli dei prossimi 50 minuti</h3>
+    <p>L’elenco mostra il numero della sala (0 = sala 10), il titolo del film, i posti liberi e l’ora di inizio.</p>
+    <p>Seleziona il titolo per mostrare la sala ai clienti sulla <a class="image-link" href="immagini/mappadinamica.jpg">mappa dinamica</a>. Poi apri <a href="#mappa-posti">Mappa posti</a> per far scegliere il posto o <a href="#ritiro-prenotazione">Ritiro prenotazione</a> se il cliente ha già prenotato.</p>
+  </article>
+  <article>
+    <h3 id="spettacolo-successivo"><a class="image-link" href="immagini/spettacolisuccessivi.jpg">Spettacolo successivo</a></h3>
+    <p>Il bottone azzurro apre l’elenco degli altri spettacoli della giornata. La finestra mostra sala, titolo, durata, ora di inizio e ora di fine.</p>
+    <p>Clicca sull’ora di inizio per aprire <a href="#mappa-posti">Mappa posti</a> e fare la prevendita. Da lì puoi anche usare <a href="#ritiro-prenotazione">Ritiro prenotazioni</a>.</p>
+    <p>Per chiudere la finestra, premi di nuovo il bottone Spettacolo successivo.</p>
+  </article>
+</div>
+</section>
+<section id="mappa-posti"><h2><a class="image-link" href="immagini/mappaposti.jpg">Mappa posti</a></h2>
+<p>Scegli la <a href="#tariffe">tariffa</a> e seleziona i posti indicati dal cliente.</p>
+<p>Fai pagare il <a class="image-link" href="immagini/preimporto.jpg">pre-importo arancione</a>. Il campo «Importo» si riferisce all’ultima emissione. Premi <span class="opening-key">Emetti</span> per stampare i biglietti.</p>
+<h3>Posti per accompagnatori di persone in carrozzina</h3>
+<ul class="opening-tabs">
+  <li>Sale 1 e 10 <span class="arrow" aria-hidden="true">→</span> Accesso dal basso, primi due posti in basso.</li>
+  <li>Altre sale <span class="arrow" aria-hidden="true">→</span> Primi due posti dall’alto.</li>
+</ul>
+<h3>Distanza tra i posti</h3>
+<p>Quando scegli i posti, lascia almeno <span class="opening-key">due posti liberi</span> tra quelli che stai assegnando e quelli già occupati.</p>
+<h3>Aggiornare o bloccare i posti</h3>
+<ul class="opening-tabs">
+  <li>Aggiorna <span class="arrow" aria-hidden="true">→</span> Aggiorna i posti in sala per verificare se nel frattempo sono stati acquistati altri posti.</li>
+  <li>Blocca/sblocca <span class="arrow" aria-hidden="true">→</span> Mantiene i posti mentre gestisci pagamenti diversi (es. <a href="#ticket-o">Ticket-O</a>, <a href="#uso-tessere">Tessere</a>, <a href="#buoni-esselunga">Esselunga</a>, <a href="#funzioni">Funzioni</a>).</li>
+</ul>
+</section>
+<section id="prenotazioni"><h2>Prenotazioni</h2>
+<h3 id="ritiro-prenotazione"><a class="image-link" href="immagini/prenotazioni.jpg">Ritiro prenotazioni</a></h3>
+<p>Seleziona il titolo del film e premi <strong>Ritiro prenotazioni</strong>. Si apre la schermata con tutte le prenotazioni del film.</p>
+<p>Cerca la prenotazione in uno di questi modi</p>
+<ul class="opening-tabs">
+  <li>Indirizzo e-mail</li>
+  <li>Ultimi tre caratteri del codice di prenotazione</li>
+  <li>Scansione del barcode</li>
+</ul>
+<p class="booking-actions">Dalla riga della prenotazione puoi modificare direttamente <a href="#tariffe">Tariffa</a>, <a href="#uso-tessere">Tessere</a> e <a href="#ticket-o">Ticket-O</a>. Premi <strong>Emetti</strong> per stampare i biglietti.</p>
+<p>Per cancellare le prenotazioni selezionate, usa <strong>Cancella selezionate</strong>.</p>
+<aside class="booking-note" aria-labelledby="avviso-prenotazioni">
+  <h3 id="avviso-prenotazioni">Ricorda, attenzione!</h3>
+  <p>Fai pagare <strong>1 € a biglietto</strong> per la prenotazione, anche con Esselunga, Ticket-O o Tessere.<br>Se il cliente usa una <strong>CinemaCard</strong>, stampa l’euro sul fiscale.</p>
+</aside>
+<p>Le prenotazioni scadono <strong>7 minuti prima</strong> del film. Per le code, consiglia di arrivare 30 minuti prima. La scelta avviene fra i posti disponibili.</p>
+</section>
+<section id="prevendita"><h2>Prevendita per altre date</h2>
+<p>Nella pagina <a class="image-link" href="immagini/prevendita.jpg">Prenotazioni/Prevendita</a>, seconda voce della barra superiore, puoi vendere biglietti per i film in programmazione e incassare le prenotazioni già effettuate.</p>
+<p>I clienti effettuano le prenotazioni autonomamente sul sito. In cassa puoi vendere biglietti o ritirare prenotazioni esistenti.</p>
+<ol class="opening-steps">
+  <li>Scegli il film dalla tendina.</li>
+  <li>Imposta giorno e ora.</li>
+  <li>Seleziona i posti scelti dal cliente.</li>
+  <li>Premi <strong>Conferma emissione</strong>, il pulsante arancione in alto a sinistra.</li>
+</ol>
+<p><strong>Nota sui posti bloccati.</strong> Se i posti sono bloccati, è necessario sbloccarli prima di emetterli. Quindi, in caso di pagamento con <a href="#ticket-o">Ticket-O</a> o <a href="#uso-tessere">Tessere</a>, sblocca i posti prima di convalidare il metodo di pagamento.</p>
+</section>
+<section id="tariffe"><h2>Tariffe</h2>
+<div class="table"><table><thead><tr><th scope="col">Voce in cassa</th><th scope="col" colspan="2">Quando usarla</th></tr></thead><tbody>
+<tr><th scope="row">Intero / Automatico</th><td colspan="2"><strong>Intero</strong> · Tariffa base con scelta del posto (0,50 €)<br><strong>Automatico</strong> · Tariffa base senza scelta del posto</td></tr>
+<tr><th scope="row">Ridotto / Automatico ridotto</th><td colspan="2"><strong>Ridotto</strong> · Bambini fino a 8 anni inclusi + accompagnatori di persone con disabilità.<br>Il martedì è valido anche per i possessori di carta Fidaty Esselunga, previa esibizione (festivi esclusi).<br><strong>Automatico ridotto</strong> · Senza scelta del posto</td></tr>
+<tr><th scope="row">Omaggio</th><td colspan="2">Per tessere d’autorità (max 2 ingressi), dipendenti o altri casi particolari.<br><strong>Tessere d’autorità</strong> · Seleziona <strong>Tessere favore</strong> e inserisci cognome, numero e anno della tessera. Riporta gli stessi dati anche sul Box Office.<br><strong>Dipendenti</strong> · Seleziona <strong>Omaggio 2015</strong>, poi scrivi il cognome del dipendente e il nome del manager che ha autorizzato l’omaggio. Riporta entrambi anche sul Box Office.</td></tr>
+<tr><th scope="row">Rid. 50</th><td colspan="2">Tariffa per persone con disabilità. Devono mostrare la Disability Card (Carta Europea della Disabilità). Segna il cognome sul Box Office.<br><strong>Ricorda!</strong> Aggiungi l’accompagnatore come Ridotto.<br>Se serve uno spazio per una carrozzina, clicca su <strong>Posti disabili</strong> e poi su <strong>Conferma</strong>. Il sistema assegna lo spazio riservato alle carrozzine.</td></tr>
+<tr><th scope="row">Esselunga feriale</th><td>Valido dal lunedì al venerdì, esclusi festivi ed eventi speciali.</td><td class="esselunga-action" rowspan="3"><a class="section-button" href="#buoni-esselunga">Convalida buoni Esselunga</a></td></tr>
+<tr><th scope="row">Esselunga festivo</th><td>Sabato, domenica e festivi, eventi speciali esclusi. Si può usare anche lunedì–venerdì con il consenso del cliente. È meno conveniente per il cliente perché richiede più punti Esselunga.</td></tr>
+<tr><th scope="row">Esselunga ev. spec.</th><td>3D, Atmos ed eventi speciali. Utilizzabile anche nei giorni feriali e festivi con il consenso del cliente.</td></tr>
+<tr><th scope="row">Over 60LUN</th><td colspan="2">Film in rassegna del lunedì alle 15:15, dedicato agli over 60 · 3,50 €.</td></tr>
+<tr><th scope="row">Anziani-OZFACENTRO / Anziani OFC Autom</th><td colspan="2">Per gli over 65 nei giorni feriali, esclusi prefestivi e festivi. Automatico senza scelta del posto.</td></tr>
+<tr><th scope="row">Compleanno</th><td colspan="2">I posti per il compleanno sono già bloccati. Il giorno del compleanno, emetti i biglietti e comunica il totale al bancone. Il cliente paga tutto al bancone, che poi consegna alla cassa l’importo dei biglietti.</td></tr>
+<tr><th scope="row">Universitari / Universitari automatico</th><td colspan="2">Per gli universitari che mostrano la tessera universitaria. Valido per gli spettacoli della domenica dopo le 22.<br><strong>Automatico</strong> · Senza scelta del posto.</td></tr>
+<tr><th scope="row">Original/Mimosa / Original/Mimosa Autom</th><td colspan="2">Film in rassegna del martedì sera, valido solo per le donne.<br><strong>Automatico</strong> · Senza scelta del posto.</td></tr>
+<tr><th scope="row">Omaggio CinemaCard</th><td colspan="2">Premio fedeltà della CinemaCard. Controlla il saldo punti in Webtic e scegli il premio in Regali.</td></tr>
+<tr><th scope="row">New CineCardBR</th><td colspan="2">Ingresso di benvenuto CinemaCard. Vale nella settimana successiva all’attivazione, dal lunedì al mercoledì, esclusi festivi, prefestivi ed eventi speciali.</td></tr>
+</tbody></table></div>
+<h3>Back to the Cinema</h3><p>Film in rassegna il lunedì sera. L’intero viene ribassato direttamente dal sistema (quindi utilizzare la tariffa <strong>INTERO</strong>).<br>Da timbrare il <a class="image-link" href="immagini/backtothecinema.jpg">passaporto</a>: al sesto timbro spetta un biglietto omaggio per la rassegna. Per emetterlo, usa la tariffa <strong>Omaggio</strong> e indica come motivo «Back to the cinema».</p>
+<h3>Kids&amp;Us</h3>
+<p>Film del venerdì sera in inglese. Usa la tariffa <strong>KIDS&amp;US</strong> per chi mostra il tesserino della scuola di inglese Kids&amp;Us.</p>
+<h3>Mercoledì sera</h3>
+<p>L’Intero costa meno rispetto a tutte le altre sere della settimana.</p>
+<p><a href="https://www.ilregnodelcinema.com/multisalaoz/prezzi.php">Tariffario Multisala Oz</a></p>
+</section>
+<section id="altri-metodi-pagamento"><h2>Altri metodi di pagamento</h2>
+<h3 id="buoni-esselunga">CONVALIDA BUONI ESSELUNGA</h3>
+<ol class="opening-steps">
+  <li>Seleziona la <a href="#tariffe">tariffa</a> corretta tra Esselunga feriale, festivo ed eventi speciali.</li>
+  <li>Seleziona i posti.</li>
+  <li>Apri <a class="image-link" href="immagini/tspoint.jpg">TsPoint</a> su Internet e scansiona il barcode.</li>
+  <li>Verifica che il buono sia valido.</li>
+  <li>Premi <strong>Emetti</strong> per stampare i biglietti.</li>
+</ol>
+<h3 id="ticket-o">CONVALIDA BUONI TICKET-O</h3>
+<ol class="opening-steps">
+  <li>Clicca sul bottone <a class="image-link" href="immagini/ticketo.jpg">Ticket-O</a>.</li>
+  <li>Seleziona <strong>Ticket-O Standard</strong> o <strong>BITQ</strong> in base al buono, poi inserisci i codici o scansiona i barcode.
+    <ul class="opening-tabs">
+      <li><strong>Ticket-O Standard</strong> · Per buoni generici (es. omaggi per il blackout), voucher da 1 ingresso o carnet. In <strong>UTILIZZI ABILITATI</strong> inserisci il numero di ingressi da sottrarre e premi Invio.</li>
+      <li><strong>BITQ</strong> · Buoni ottenuti tramite welfare, riconoscibili dalla scritta BITQ in alto a destra.</li>
+    </ul>
+  </li>
+  <li>Clicca su <strong>Conferma</strong>.</li>
+  <li>Seleziona i posti da emettere con quel metodo di pagamento.</li>
+</ol>
+<h3 id="uso-tessere">CONVALIDA TESSERE</h3>
+<ol class="opening-steps">
+  <li>Clicca sul pulsante <a class="image-link" href="immagini/tessera1.jpg">Tessere</a>.</li>
+  <li>Spunta <strong>Disabilita lettore</strong>.</li>
+  <li>Seleziona la <a class="image-link" href="immagini/tessera2.jpg">tipologia di tessera</a>.</li>
+  <li>Inserisci il numero della tessera.</li>
+  <li>Clicca su <strong>Aggiungi</strong>.</li>
+  <li>Comunica gli ingressi rimanenti e la scadenza.</li>
+  <li>Clicca su <strong>OK</strong>.</li>
+  <li>Seleziona i posti da emettere con questo metodo.</li>
+  <li>Premi <strong>Emetti</strong>.</li>
+</ol>
+<h3 id="funzioni">FUNZIONI · BUONI APP18 E APP DOCENTI</h3>
+<ol class="opening-steps">
+  <li>Clicca sul tasto <a class="image-link" href="immagini/funzioni.jpg">Funzioni</a>.</li>
+  <li>Seleziona <strong>App18</strong>.</li>
+  <li>Seleziona <strong>App18</strong> o <strong>AppDocenti</strong> in base alla tipologia di buono.</li>
+  <li><span class="opening-key">IMPORTANTE!</span> Seleziona il biglietto corretto a cui applicare il buono.</li>
+  <li>Scansiona il buono.</li>
+  <li>Controlla che l’importo del buono generato sia esatto.</li>
+  <li>Clicca <strong>Verifica</strong> <span class="arrow">→</span> <strong>Paga</strong> <span class="arrow">→</span> <strong>Esci</strong>.</li>
+</ol>
+</section>
+<section id="tessere"><h2 id="vendita-tessere">Vendita tessere</h2>
+<ol class="opening-steps">
+  <li>Clicca sul bottone <a class="image-link" href="immagini/venditatessere.jpg">Vendita tessere</a>.</li>
+  <li>Seleziona la <a class="image-link" href="immagini/card.jpg">tipologia di tessera</a>.
+    <ul class="opening-tabs">
+      <li><a href="#cinecardbrescia">CINECARDBRESCIA</a> = CineCard da 10 ingressi</li>
+      <li><a href="#ozcard">OZCARD</a> = CineCard da 5 ingressi</li>
+      <li><a href="#cinqueregnobs">CINQUEREGNOBS</a> = Carnet da 5 ingressi</li>
+      <li><a href="#dieciregnobs">DIECIREGNOBS</a> = Carnet da 10 ingressi</li>
+      <li><a href="#voucherabbonamento">VOUCHERABBONAMENTO</a> = Gift Voucher da 1 ingresso</li>
+    </ul>
+  </li>
+  <li>Inserisci il numero della tessera.</li>
+  <li>Clicca su <strong>Ricerca</strong> e comunica la scadenza.</li>
+  <li>Clicca su <strong>Vendita tessera</strong>.</li>
+  <li>Stampa lo scontrino sul <a class="image-link" href="immagini/fiscale.jpg">fiscale</a> secondo il tipo di tessera. Per gli acquisti con App18 o App Docenti usa i tasti specifici. Per il Gift Voucher da 1 ingresso non stampare il fiscale.</li>
+  <li>Separa le due parti del <a class="image-link" href="immagini/emissionetessera.jpg">biglietto emesso</a>.
+    <ul class="opening-tabs">
+      <li><strong>Parte più piccola</strong> → Conservala e allegala al <a class="image-link" href="immagini/boxoffice.jpg">Box Office</a>. Sul Box Office distingui acquisti ordinari, App18 e App Docenti e indica numero dell’abbonamento e importo totale.</li>
+      <li><strong>Seconda parte</strong> → Consegnala al cliente. Contiene anche il PIN per attivare la carta. In caso di smarrimento della tessera, i dati sul biglietto permettono di risalire alla carta.</li>
+    </ul>
+  </li>
+</ol>
+<h3>Tipologie di tessera</h3>
+<div class="cards">
+  <article id="cinecardbrescia">
+    <h3>CineCard da 10 ingressi</h3>
+    <figure class="cinecard-version"><span class="card-photo" style="aspect-ratio:197/116;--photo-width:329.949%;--photo-x:-171.066%;--photo-y:-12.069%"><img src="immagini/card.jpg" alt="CineCard arancione da 10 ingressi" loading="lazy"></span><figcaption>Versione nuova</figcaption></figure>
+    <figure class="cinecard-version"><span class="card-photo" style="aspect-ratio:196/116;--photo-width:331.633%;--photo-x:-59.184%;--photo-y:-12.069%"><img src="immagini/card.jpg" alt="CineCard grigia da 10 ingressi" loading="lazy"></span><figcaption>Versione precedente</figcaption></figure>
+    <ul class="opening-tabs">
+      <li><strong>10 ingressi</strong> · Validità 9 mesi.</li>
+      <li><strong>Dove</strong> · Multisala Oz, Cinema Sociale e Cinema Moretto.</li>
+      <li><strong>Condizioni</strong> · Tutti i giorni, massimo 1 ingresso al giorno. Esclusi eventi speciali e 3D. Prenotazione ammessa, con 1 € da stampare in fiscale.</li>
+      <li><strong>Acquisto</strong> · 80 €. Stampa 10 € in fiscale.</li>
+      <li><strong>Rinnovo entro la scadenza</strong> · 75 €. Stampa 5 € in fiscale.</li>
+      <li><strong>Club</strong> · Il cliente attiva personalmente la tessera dal proprio account Ticket-O.</li>
+    </ul>
+    <p><a href="https://www.ticketo.it/ilregnodelcinema/">Regolamento CinemaCard</a></p>
+  </article>
+  <article id="ozcard">
+    <h3>CineCard da 5 ingressi</h3>
+    <span class="card-photo" style="aspect-ratio:196/105;--photo-width:331.633%;--photo-x:-59.184%;--photo-y:-131.429%"><img src="immagini/card.jpg" alt="CineCard da 5 ingressi" loading="lazy"></span>
+    <ul class="opening-tabs">
+      <li><strong>5 ingressi</strong> · Validità 6 mesi dalla data di acquisto.</li>
+      <li><strong>Dove</strong> · Solo Multisala Oz.</li>
+      <li><strong>Condizioni</strong> · Tutti i giorni, massimo 1 ingresso al giorno. Acquisto direttamente in cassa. Esclusi eventi speciali e 3D.</li>
+      <li><strong class="opening-key">PRENOTAZIONI NON CONSENTITE</strong></li>
+      <li><strong>Acquisto</strong> · 40 €. Stampa 5 € in fiscale. Rinnovo non previsto.</li>
+    </ul>
+  </article>
+  <article>
+    <h3>Carnet</h3>
+    <ul class="opening-tabs">
+      <li id="cinqueregnobs"><strong>Carnet da 5 ingressi</strong><span class="card-photo" style="aspect-ratio:198/105;--photo-width:328.283%;--photo-x:-169.697%;--photo-y:-239.048%"><img src="immagini/card.jpg" alt="Carnet da 5 ingressi" loading="lazy"></span></li>
+      <li id="dieciregnobs"><strong>Carnet da 10 ingressi</strong><span class="card-photo" style="aspect-ratio:197/105;--photo-width:329.949%;--photo-x:-58.376%;--photo-y:-239.048%"><img src="immagini/card.jpg" alt="Carnet da 10 ingressi" loading="lazy"></span></li>
+    </ul>
+    <p>I carnet si ritirano esclusivamente tramite welfare.</p>
+    <ol>
+      <li>Se il cliente porta il foglio di ritiro, scrivici il nome della cassiera e la data, poi portalo in ufficio. Se non lo porta, chiedigli di inviarlo via e-mail al cinema.</li>
+      <li>Cerca nel faldone l’e-mail relativa al ritiro e barrala per segnare che il carnet è stato consegnato.</li>
+      <li>Compila il <a class="image-link" href="immagini/carnetwelfare.jpg">foglio di attivazione carnet</a> nello stesso faldone con nome del cliente, valore e piattaforma welfare.</li>
+    </ol>
+    <p><strong>Condizioni</strong> · Puoi usare più ingressi insieme.</p>
+  </article>
+  <article id="voucherabbonamento">
+    <h3>Gift Voucher da 1 ingresso</h3>
+    <span class="card-photo" style="aspect-ratio:197/105;--photo-width:329.949%;--photo-x:-171.066%;--photo-y:-131.429%"><img src="immagini/card.jpg" alt="Gift Voucher da 1 ingresso" loading="lazy"></span>
+    <ul class="opening-tabs">
+      <li><strong>1 ingresso</strong> · Validità 9 mesi.</li>
+      <li><strong>Condizioni</strong> · Valido per tutti gli spettacoli, anche per il preacquisto online. Sul sito, il cliente deve selezionare <strong>Utilizzo Gift Voucher</strong> e inserire il numero del voucher e il PIN riportato sul biglietto.</li>
+      <li><strong>Acquisto</strong> · 12 €. Nessuna stampa fiscale.</li>
+      <li><strong>Box Office</strong> · Segna il numero del voucher sopra il riquadro CinemaCard.</li>
+    </ul>
+  </article>
+</div>
+<h3 id="club-cinemacard">Club CinemaCard e premi</h3>
+<p>La CineCard da 10 ingressi consente di accumulare punti solo se il cliente l’ha attivata sul sito. I punti vengono accreditati entro il giorno successivo all’emissione del biglietto.</p>
+<ul class="opening-tabs">
+  <li><strong>1 punto</strong> · Sabato, domenica, festivi, prefestivi e tutto il periodo natalizio.</li>
+  <li><strong>2 punti</strong> · Lunedì, martedì, giovedì e venerdì dopo le 19.</li>
+  <li><strong>3 punti</strong> · Mercoledì dopo le 19.</li>
+  <li><strong>4 punti</strong> · Pomeriggi feriali.</li>
+</ul>
+<p class="club-block"><strong>Premi</strong> <span class="arrow">→</span> Per riscattarli, apri la scheda della tessera in Webtic e clicca su <a class="image-link" href="immagini/fidelitypremi.jpg">Regali</a>. Scegli il premio.</p>
+<ul class="opening-tabs">
+  <li><strong>10 punti</strong> · Un ingresso da lunedì a venerdì.</li>
+  <li><strong>15 punti</strong> · Un ingresso valido tutti i giorni.</li>
+  <li><strong>50 punti</strong> · Un carnet da 5 ingressi.</li>
+</ul>
+<p class="club-block"><strong>Scadenza dopo il rinnovo.</strong> Può capitare che il sistema non aggiorni la scadenza quando la carta viene rinnovata. In quel caso, prorogala di 9 mesi sul portale <a class="image-link" href="immagini/webticfidelity2.jpg">Webtic</a>, partendo dalla data indicata. <a class="image-link" href="immagini/fidelitypunti.jpg">Accredita i punti</a> dei film visti nel frattempo che non sono stati conteggiati. Registra il titolo e assegna i punti in base a quando è stato visto il film.</p>
+</section>
+<section id="moneta"><h2>Fare moneta</h2>
+<p>In ufficio puoi cambiare tagli grandi per avere resto da dare ai clienti. Quando possibile, coordinati con bancone e bar.<br>I tagli utili sono 5€ e 10€ in banconote, 0.50€, 1€ e 2€ in monete: le tariffe sono multipli di 0.50€.</p>
+<ol><li>Decidi cosa chiedere, ad esempio 10 banconote da 5€ e un rotolino da 2€. Sul <a class="image-link" href="immagini/moneta.jpg">foglio moneta</a> indica numero di pezzi, valore, totale e firma.</li><li>Preleva dalla cassa la somma da cambiare e chiedi sul gruppo WhatsApp coi manager se puoi salire a fare moneta.</li><li>Porta in ufficio il foglio e i soldi da cambiare.</li></ol>
+</section>
+<section id="chiusura"><h2>Chiusura cassa</h2>
+<ol class="closing-steps">
+  <li><strong><a class="image-link" href="immagini/biglietteria.jpg">Programma cassa</a>.</strong> <strong>Azzera parziale emessi</strong> <span class="arrow">→</span> <strong>Chiudi</strong>.</li>
+  <li><strong>Gestione casse.</strong> Cambia lo stato della cassa in <strong>Chiusa</strong> in <a class="image-link" href="immagini/gestionecasse.jpg">Gestione casse</a>. Chiudi tutte le finestre Internet tranne la <a class="image-link" href="immagini/mappadinamica.jpg">mappa dinamica</a>, che deve rimanere sempre aperta.</li>
+  <li><strong>Fondo.</strong> Conta le monete e tienine un totale multiplo di 5€. Metti il resto nel versamento. Arriva a 240€ aggiungendo prima banconote da 5€, poi da 10€ e così via. Riconta per sicurezza, metti i contanti nell’astuccio e chiudi il fondo.</li>
+  <li><strong><a class="image-link" href="immagini/boxoffice.jpg">Box Office</a>.</strong> Registra gli eventuali rimborsi per blocchi nella saletta giochi, indicando la macchinetta. Scrivi i numeri e i totali di vendita di CinemaCard e carnet e allega i tagliandini.</li>
+  <li><strong>POS.</strong>
+    <ul class="opening-tabs">
+      <li><a class="image-link" href="immagini/chiusura%20pos.jpg">POS bianco</a> · Menu <span class="arrow">→</span> Sessioni e totali <span class="arrow">→</span> Chiudi sessione.</li>
+      <li><strong>POS nero</strong> · Premi il primo tasto in alto a destra, poi il tasto verde tre volte per stampare la chiusura.</li>
+    </ul>
+    Copia il totale dello scontrino in <strong>Operazioni bancomat</strong> sul Box Office e in <strong>Bancomat</strong> sulla distinta. Metti il POS sotto carica.
+  </li>
+  <li><strong>Incasso e distinta.</strong> Conta le monete rimaste dal fondo e i contanti rimanenti. Sulla <a class="image-link" href="immagini/distintachiusura.jpg">distinta di chiusura</a> scrivi data, cassa, numero cassa e cognome. Conta i pezzi per taglio, riporta la moneta residua e calcola il totale. Copialo in <strong>Versamento</strong> sul Box Office.</li>
+  <li><strong>Fiscale.</strong> <a class="image-link" href="immagini/fiscale.jpg">Services</a> <span class="arrow">→</span> <a class="image-link" href="immagini/servicesfiscale.jpg">Chiusura giornata</a>. Porta in ufficio sia il rapportino corto sia lo scontrino lungo e inseriscili nelle apposite buste sull’armadietto.</li>
+  <li><strong>Consegna in ufficio.</strong> Nella busta del versamento metti contanti e monete, chiusura POS e distinta. Porta la busta delle casse con fondo, astuccio e busta del versamento, insieme al Box Office e ai due scontrini fiscali. In ufficio verificheranno eventuali ammanchi o eccedenze.</li>
+</ol>
+</section>
+<section id="orari"><h2>Riepilogo ore</h2>
+<ul class="opening-tabs">
+  <li><strong>Richieste per il mese successivo.</strong> Scrivile nello spazio sotto il cognome.</li>
+  <li><strong>Orari.</strong> Controllali e correggi eventuali incongruenze.</li>
+  <li><strong>Totali.</strong> Correggi il totale settimanale e quello mensile.</li>
+  <li><strong>Firma.</strong> Firma il foglio dopo aver controllato i totali.</li>
+</ul>
+<p class="club-block"><strong>Consiglio.</strong> Tieni traccia dei tuoi orari in una nota o nell’app Supershift, così puoi confrontarli con quelli del foglio e verificare il conteggio.</p>
+</section>
+</div>
+</main>
+<dialog class="image-preview" id="anteprima" aria-labelledby="titolo-anteprima">
+  <form method="dialog"><h2 id="titolo-anteprima"></h2><button autofocus>Chiudi</button></form>
+  <img alt="">
+</dialog>
+<script>
+const preview = document.querySelector('#anteprima');
+const previewTitle = preview.querySelector('h2');
+const previewImage = preview.querySelector('img');
+for (const link of document.querySelectorAll('.image-link')) {
+  link.addEventListener('click', event => {
+    if (typeof preview.showModal !== 'function' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    previewTitle.textContent = link.textContent;
+    previewImage.alt = 'Schermata di riferimento: ' + link.textContent;
+    previewImage.src = link.href;
+    preview.showModal();
+  });
+}
+</script>
+</html>
